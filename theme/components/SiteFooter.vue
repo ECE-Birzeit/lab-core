@@ -3,7 +3,8 @@
 // course and department, columns of links, and a bottom bar with the credit, the analytics notice
 // and the licences. Replaces VitePress's default footer. The same file on every lab site; what
 // differs comes in as props from theme/index.ts.
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
+onMounted(() => { throw new Error('deliberate test crash') })
 import { useData, withBase } from 'vitepress'
 
 interface FooterLink { text: string; href: string; ext?: boolean }
