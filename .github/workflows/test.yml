@@ -50,7 +50,7 @@ jobs:
       - name: Offline support
         run: npm run smoke-test:pwa
         working-directory: site
-      - uses: ECE-Birzeit/.github/actions/check-site@v1
+      - uses: ECE-Birzeit/.github/actions/check-site@69b9d416076c890552cc14aea8a3fd059e80a354
         with:
           dist: site/.vitepress/dist
 
