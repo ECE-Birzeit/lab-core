@@ -1,0 +1,66 @@
+# Builds every lab site with this version of lab-core and tests the result, before any site can use it
+name: Test with the labs
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lab:
+    name: ${{ matrix.lab }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false # show every lab a change breaks, not just the first
+      matrix:
+        lab: [encs4101, encs4110, encs5101, encs5150]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: lab-core
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: ECE-Birzeit/${{ matrix.lab }}
+          path: site
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Pack lab-core
+        run: mkdir ../packed && npm pack --pack-destination ../packed
+        working-directory: lab-core
+      - name: Install it in the site
+        run: |
+          npm ci
+          npm install --no-save ../packed/*.tgz
+          # Make sure the site really has this version, not the release it pins
+          mkdir ../unpacked && tar xzf ../packed/*.tgz -C ../unpacked
+          diff -r ../unpacked/package node_modules/@ece-birzeit/lab-core
+        working-directory: site
+      - run: npm run build
+        working-directory: site
+      - name: Offline support
+        run: npm run smoke-test:pwa
+        working-directory: site
+      - uses: ECE-Birzeit/.github/actions/check-site@v1
+        with:
+          dist: site/.vitepress/dist
+
+  # One result for the merge rule to require, however many labs there are
+  test:
+    name: test
+    needs: lab
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: '[ "$RESULT" = success ] || { echo "::error::At least one lab fails with this change"; exit 1; }'
+        env:
+          RESULT: ${{ needs.lab.result }}
