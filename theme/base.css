@@ -1,0 +1,36 @@
+/* Styles every lab site shares. A site's own custom.css holds its colours and extras. */
+
+/* The sidebar fills the height, so a site can push its last groups to the bottom. */
+.VPSidebar .nav {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+/* VitePress leaves 6rem under the sidebar and 1.5rem under the last group,
+   which floats the bottom groups off the edge. Sit them on it instead. */
+.Layout .VPSidebar {
+  padding-bottom: 1rem;
+}
+
+.VPSidebar .nav > .group:last-child .VPSidebarItem.level-0 {
+  padding-bottom: 0;
+}
+
+/* Schematics and screenshots are the point of these pages, so give them
+   a frame and a light backdrop that survives dark mode. */
+.vp-doc img {
+  border-radius: 8px;
+  border: 1px solid var(--vp-c-divider);
+  background: #fff;
+  margin: 0 auto;
+}
+
+/* Home hero image: no glow behind it; it can float gently (hero-float). */
+.VPHero .image-bg {
+  display: none;
+}
+@keyframes hero-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}

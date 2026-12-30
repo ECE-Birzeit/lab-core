@@ -1,0 +1,26 @@
+/* The course icon on the home page, and the last two sidebar groups (Downloads, Documentation) at the
+   bottom. For sites with that layout; encs4110 has its own. Import it before custom.css. */
+
+.VPSidebar .nav > .group:nth-last-child(2) {
+  margin-top: auto;
+}
+
+.VPHero .image-src {
+  max-width: 10rem;
+  max-height: 10rem;
+  transform: translate(-50%, -50%) rotate(-10deg);
+  filter: drop-shadow(0 20px 32px rgba(0, 0, 0, 0.3));
+  animation: hero-float 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .VPHero .image-src {
+    animation: none;
+  }
+}
+@media (min-width: 640px) {
+  .VPHero .image-src { max-width: 12.5rem; max-height: 12.5rem; }
+}
+@media (min-width: 960px) {
+  .VPHero .image-src { max-width: 15rem; max-height: 15rem; }
+}

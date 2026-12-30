@@ -1,0 +1,22 @@
+{
+  "name": "@ece-birzeit/lab-core",
+  "version": "1.0.0",
+  "description": "The theme, config helpers and checks the ECE Birzeit lab sites share",
+  "type": "module",
+  "license": "MIT",
+  "repository": "github:ECE-Birzeit/lab-core",
+  "files": ["dist", "config", "theme", "bin"],
+  "exports": {
+    "./config": { "types": "./config/index.mts", "default": "./dist/index.mjs" },
+    "./theme": "./theme/index.ts",
+    "./theme/*": "./theme/*"
+  },
+  "bin": { "smoke-test-pwa": "bin/smoke-test-pwa.mjs" },
+  "scripts": { "build": "node scripts/build.mjs", "prepack": "npm run build" },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "satori": ">=0.63.2 <1"
+  },
+  "peerDependencies": { "vitepress": "^1.6.4 || ^2.0.0-alpha.20", "vue": "^3.5.0" }
+}
