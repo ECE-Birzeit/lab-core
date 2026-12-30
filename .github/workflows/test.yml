@@ -1,4 +1,4 @@
-# Builds every lab site with this version of lab-core and tests the result, before any site can use it
+# Builds every lab site, and the template for new ones, with this version of lab-core and tests the result, before any site can use it
 name: Test with the labs
 
 on:
@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false # show every lab a change breaks, not just the first
       matrix:
-        lab: [encs4101, encs4110, encs5101, encs5150]
+        lab: [encs4101, encs4110, encs5101, encs5150, lab-template]
     steps:
       - uses: actions/checkout@v7
         with:
